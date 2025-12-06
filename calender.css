@@ -1,0 +1,162 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+h1 {
+    text-align: center;
+    color: #333;
+}
+
+/* ------------------------------------------------ */
+/* --- SCROLLING CONTAINER (Viewport) --- */
+/* ------------------------------------------------ */
+.scrollable-container {
+    /* Vertical Scroll (shows ~9 rows) */
+    max-height: 400px; 
+    overflow-y: scroll; 
+    
+    /* Horizontal Scroll (for phone view) */
+    overflow-x: scroll; 
+    
+    width: 90vw; 
+    border: 1px solid #ccc; 
+}
+
+/* ------------------------------------------- */
+/* --- TABLE DIMENSIONS & SETUP --- */
+/* ------------------------------------------- */
+#dynamicTable {
+    width: 700px; 
+    min-width: 700px; 
+    
+    border-collapse: collapse; 
+    margin: 0;
+    box-shadow: none;
+}
+
+#dynamicTable th, 
+#dynamicTable td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: center;
+    height: 22px; 
+    width: 80px; 
+    min-width: 80px;
+}
+
+/* ------------------------------------------- */
+/* --- R1: HEADER ROW (Sticky Top) --- */
+/* ------------------------------------------- */
+#dynamicTable thead th {
+    background-color: #007bff;
+    color: white;
+    font-weight: bold;
+    position: sticky; 
+    top: 0; /* Sticks vertically to the top */
+    z-index: 10;
+}
+
+/* ------------------------------------------- */
+/* --- C1: TIME COLUMN (Sticky Left) --- */
+/* ------------------------------------------- */
+#dynamicTable td.time-slot {
+    font-weight: bold;
+    background-color: #f0f0f0;
+    width: 100px; 
+    min-width: 100px;
+    text-align: right;
+    
+    /* Sticks horizontally to the left */
+    position: sticky; 
+    left: 0; 
+    z-index: 5; /* Lower Z-index than R1C1 and R2C1 */
+}
+
+/* ------------------------------------------- */
+/* --- R2: DATE ROW (Sticky Below R1) --- */
+/* ------------------------------------------- */
+/* This makes the entire date row stick below R1 (top: 42px) */
+#row-2 td {
+    background-color: #e9ecef; 
+    font-weight: bold;
+    padding: 5px 10px;
+    height: auto;
+    position: sticky;
+    top: 42px; /* Sticks vertically, directly below the R1 header */
+    z-index: 9;
+}
+
+/* R2C1 - Date/Button Cell (The problem cell - now fixed) */
+#date-cell-1 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 5px; 
+    
+    /* These three properties ensure the cell remains locked in the corner */
+    position: sticky;
+    left: 0; 
+    top: 42px; 
+    
+    background-color: #e9ecef; 
+    z-index: 20; /* <-- MODIFIED: VERY HIGH Z-INDEX to ensure visibility */
+}
+
+.nav-button {
+    background: none;
+    border: 1px solid #ccc;
+    color: #333;
+    cursor: pointer;
+    font-size: 1.1em;
+    padding: 2px 8px;
+    border-radius: 4px;
+    line-height: 1;
+}
+
+.date-label {
+    font-size: 0.9em;
+    white-space: nowrap; 
+}
+
+/* R2C2-R2C8 - Date Cells */
+.date-header-cell {
+    font-size: 0.8em;
+    cursor: pointer;
+}
+
+.date-header-cell.today-date {
+    background-color: #ffe0b2; 
+    border: 2px solid #ff9800;
+}
+
+/* ------------------------------------------- */
+/* --- TOP-LEFT CORNER (R1C1) STYLING --- */
+/* ------------------------------------------- */
+/* This cell must have the highest z-index to overlap R2C1 and R2 */
+#dynamicTable thead th:first-child {
+    background-color: #007bff;
+    position: sticky;
+    left: 0;
+    top: 0;
+    z-index: 25; /* <-- MODIFIED: Highest Z-INDEX (R1C1 must always be on top of R2C1) */
+}
+
+
+/* ------------------------------------------- */
+/* --- GENERAL VISUALS --- */
+/* ------------------------------------------- */
+/* Zebra stripping */
+#dynamicTable tr:nth-child(odd):not(#row-2) {
+    background-color: #f2f2f2;
+}
+
+/* Hover effect */
+#dynamicTable tr:hover {
+    background-color: #ddd;
+}

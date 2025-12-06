@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Calendar</title> 
+    <link rel="stylesheet" href="calender.css">
+     <link rel="stylesheet" href="style.css">
+
+    
+</head>
+<body>
+    <nav>
+        <div class="logo">
+            <a href="index.html"><img src="logo.png" alt="Logo"></a>
+        </div>
+        <div class="menu-toggle" id="menu-toggle">&#9776;</div>
+        <ul id="menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#">Services</a></li>
+            <li><a href="#">Appointments</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+    </nav>
+
+      <!-- JavaScript for menu toggle -->
+    <script>
+        const toggle = document.getElementById('menu-toggle');
+        const menu = document.getElementById('menu');
+
+        toggle.addEventListener('click', () => {
+            menu.classList.toggle('active');
+        });
+    </script>
+
+    <h1>Booking Calendar</h1> <div id="table-container">
+        </div>
+
+    <script src="calender.js"></script>
+</body>
+</html>
